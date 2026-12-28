@@ -105,6 +105,13 @@ Cele mai puternice legături:
 
 Variabilele sunt puternic corelate, deci ACP are sens: mai multe variabile „spun același lucru” și pot fi reunite în componente.
 
+**Teste care confirmă că ACP e potrivită pentru aceste date:**
+
+| Test | Rezultat | Prag | Concluzie |
+|---|---|---|---|
+| Bartlett (sfericitate) | χ² = 17169.4, p ≈ 0 | p < 0.05 | Variabilele sunt corelate, deci ACP are sens |
+| KMO (total) | 0.786 | > 0.6 | Datele sunt potrivite pentru ACP |
+
 ### 6.2 Varianța explicată și numărul de componente
 
 | Componentă | Varianță | Procent cumulat |
@@ -227,7 +234,7 @@ Centrele genurilor:
 
 ## 8. Concluzii
 
-1. **Genurile muzicale se pot deosebi parțial doar din caracteristicile audio.** LDA atinge **68% acuratețe** pe melodii noi, față de 25% la întâmplare, fără overfitting.
+1. **Genurile muzicale se pot deosebi parțial doar din caracteristicile audio.** LDA atinge **68% acuratețe** pe melodii noi, față de 25% la întâmplare, fără overfitting. Testele Bartlett și KMO confirmă că datele sunt potrivite pentru ACP.
 2. **ACP și LDA ajung la aceleași concluzii:**
    - **classical** e complet diferit (acustic, instrumental, încet): e separat în ACP și recunoscut în 86% din cazuri la LDA.
    - **hip-hop** se distinge prin text vorbit și dansabilitate.
