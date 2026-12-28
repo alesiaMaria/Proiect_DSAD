@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score, confusion_matrix
+from factor_analyzer.factor_analyzer import calculate_bartlett_sphericity, calculate_kmo
 
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 200)
@@ -62,6 +63,11 @@ medii_gen.to_csv("data_out/medii_pe_gen.csv")
 
 # 5. ACP
 x_std = (t[variabile] - t[variabile].mean()) / t[variabile].std(ddof=0)
+chi2, p_valoare = calculate_bartlett_sphericity(x_std)
+print("Bartlett: chi2 =", round(chi2, 1), "p =", p_valoare)
+
+kmo_variabile, kmo_total = calculate_kmo(x_std)
+print("KMO total:", round(kmo_total, 3))
 m = len(variabile)
 
 R = x_std.corr()
